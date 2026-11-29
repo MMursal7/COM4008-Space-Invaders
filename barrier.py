@@ -27,3 +27,9 @@ class Barrier:
     
     def connected (self,bullet_rect):
         return self.alive and self.rect.colliderect (bullet_rect) 
+
+    def hit_by (self,bullet_rect):
+        if self.alive and self.rect.colliderect (bullet_rect):
+            self.hit ()
+            return True
+        return False

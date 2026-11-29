@@ -24,4 +24,6 @@ class Barrier:
     # this gives a condition like if health ahs run out then what?.
             self.alive = False 
     # this shows that this spesific barrier is not alive anymore.
- 
+    
+    def connected (self,bullet_rect):
+        return self.alive and self.rect.colliderect (bullet_rect) 

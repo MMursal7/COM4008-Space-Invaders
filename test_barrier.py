@@ -1,3 +1,4 @@
+import pygame
 from barrier import Barrier 
 
 def test_one_hit ():
@@ -36,3 +37,39 @@ def test_other_barrier_untouched():
     assert e.rect.height == 40
 
 
+def test_bullets_from_top():
+    g = Barrier (100,300)
+    bullet = pygame.Rect (120,295,4,10)
+    assert g.connected(bullet) ==True
+    assert g.health == 4
+    assert g.rect.height == 40
+
+def test_bullets_from_bottom():
+    r = Barrier (100,300)
+    bullet = pygame.Rect (120,335,4,10)
+    assert r.hit_by (bullet) ==True
+    assert r.health ==3
+    assert r.rect.height == 30
+
+def test_bullets_from_far_away():
+    g3 = Barrier (100,300)
+    bullet = pygame.Rect (300,100,4,10)
+    assert g3.connected(bullet) ==False
+    assert g3.health ==4
+    assert g3.rect.height == 40
+
+def test_bullets_destroyed():
+    g4 = Barrier (100,300)
+    g4.hit  ()
+    g4.hit  ()
+    g4.hit  ()
+    g4.hit  ()
+    bullet = pygame.Rect (120,335,4,10)
+    assert g4.connected(bullet) == False
+
+def test_bullets_from_top_shrinks():
+    r = Barrier (100,300)
+    bullet = pygame.Rect (120,295,4,10)
+    assert r.hit_by (bullet) ==True
+    assert r.health ==3
+    assert r.rect.height == 30     

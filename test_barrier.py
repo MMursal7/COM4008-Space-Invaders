@@ -37,7 +37,7 @@ def test_other_barrier_untouched():
     assert e.rect.height == 40
 
 
-def test_bullets_from_top():
+def test_bullets_connect():
     g = Barrier (100,300)
     bullet = pygame.Rect (120,295,4,10)
     assert g.connected(bullet) ==True

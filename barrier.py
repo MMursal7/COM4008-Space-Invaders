@@ -12,7 +12,7 @@ class Barrier:
         #this decides where the rec is and its size and left and top are handed in.
 
     def hit (self): 
-        if self.health == False:
+        if self.health <= 0:
             return 
 
     # this runs each time a bilet hits a barrier.
